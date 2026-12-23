@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks,pdftitle={Single-Letter Variational Formulas for the Binary Ising Channel without Feedback},pdfauthor={Eitan Spivak}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\subsection*{#1}}
+\title{\vspace{-2em}Single-Letter Variational Formulas for the\\Binary Ising Channel without Feedback}
+\author{Eitan Spivak}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the binary Ising channel without feedback, we characterize capacity as a supremum of a one-use conditional mutual information over finite stationary laws. A local conditional independence makes a finite observer sufficient for predicting the encoder state. A second formula reverses the input recursion and gives upper bounds by finite concave maximization. A window construction yields an explicit approximation guarantee. Finally, a single linear balance on two continuous coordinates gives an attained maximum. The finite alphabets have no prescribed common size, and the continuous coordinates can encode entire half-infinite sequences.
+\end{abstract}
+\section{Model and scope}
+The binary Ising channel of Berger and Bonomi \cite{bb} stores the previous bit. At each time a fresh fair coin selects the previous or current input as the output.
+Specifically, let $X$ be the stored input, $X'$ the new one and
+\[
+ W(y\mid x,x')=\tfrac12{\bf1}_{y=x}+\tfrac12{\bf1}_{y=x'} .
+\]
+The switches are independent. The encoder sees neither switches
+nor outputs. Initially the stored bit is a known zero. Capacity $C$
+uses bits per channel use and vanishing average error.
+
+Let $V$ denote an observer variable and require $P_{Y|X,X',V}=W$. The same one-letter payoff will give lower and upper certificates,
+\[
+                 J=I(X,X';Y\mid V)=H(Y\mid V)-\Pr(X\ne X').
+\]
+
+For arbitrary $X_0^n$ independent of the switches, we will repeatedly use
+\[
+ H(Y_1^n)-\sum_{i=1}^n\Pr(X_i\ne X_{i-1})=I(X_0^n;Y_1^n)\le(n+1)C.
+\]
+The equality follows by conditioning on the input. For the inequality, send $X_0$ in a preliminary use and discard its output. Repeating this construction realizes a memoryless vector channel at a cost of $n+1$ uses per vector.
+
+\textbf{Context.} Stationary formulations for finite-memory channels go back at least to Breiman \cite{breiman}. Huleihel et al.\ \cite{hul} give dual upper bounds including an application to Ising. Salek and Smith \cite{ss} use finite stationary auxiliaries for the memoryless broadcast channel. Here the single-letter feature is the use of local constraints and a one-use objective. The finite sets can grow with the desired accuracy. No closed form or fixed finite-dimensional expression for $C$ is asserted.
+\newpage
+\section{A finite stationary lower certificate}
+\textbf{Theorem 1.}
+Choose finite sets $\mathcal S,\mathcal V$ and a binary label $x(s)$.
+Primes denote the next time step. Use one law of $(S,V,S',V',Y)$, put $X=x(S)$, $X'=x(S')$, and impose
+\begin{align*}
+       (S,V)&\ \stackrel{\rm law}=\ (S',V'),\\
+       P(s',y\mid s,v)&=K(s'\mid s)W(y\mid x(s),x(s')),\\
+       S'&\ \perp\ (V,Y)\mid V' .                             \tag{1}
+\end{align*}
+The second line asks for some stochastic $K$. Only positive-mass
+conditioning events matter. Then
+\[
+          \boxed{\quad C=\sup_{\text{finite laws satisfying (1)}}
+                     I(X,X';Y\mid V).\quad}                    \tag{2}
+\]
+The supremum is unchanged if $V'$ must be a deterministic function
+of $V,Y$.
+
+\sect{Why the test suffices}
+Iterate the joint conditional law of $(S',V',Y)$ given $(S,V)$
+from its stationary marginal. Discarding $V$ leaves an autonomous
+Markov chain with independent channel emissions given its path,
+by the second line of (1). The encoder can simply generate the
+chain in advance. It never generates a decoder state using feedback.
+
+Given the observer history $(V_0,Y_1,V_1,\ldots,Y_i,V_i)$, the
+posterior of $S_i$ is $P(S_i\mid V_i)$. Indeed it is true initially,
+and the next step has the single-use law conditional on $V_i$.
+The last line of (1) then gives the induction. Consequently
+\[
+ H(Y_1^n)\ge\sum_{i=1}^n H(Y_i\mid Y_1^{i-1},V_0^{i-1})
+             =nH(Y\mid V).
+\]
+Subtract the $n$ expected change costs. Sending the initial bit
+in one preliminary use and ignoring its output makes this a
+repeatable memoryless vector channel. Its rate is at least
+$nJ/(n+1)$. Let $n$ grow. 
+
+\sect{Converse by prefix states}
+Take any reliable $n$-use code from initial zero. Draw a uniform
+message and use its distribution on length-$n$ input words.
+Repeat independent blocks, with an extra use sending zero at
+the end of every block. Randomize the cyclic phase uniformly.
+The encoder state is the input prefix since the reset, including
+its length. The empty prefix carries bit zero. The decoder
+state is the output prefix of the same length, and it drops
+everything at a reset, including the reset output.
+
+The two transition conditions in (1) now hold. Before reset the input prefix screens the next input from all previous outputs because the code has no feedback. At reset the new
+input state is deterministic. The sum of the $n$ internal payoffs
+is precisely $I(X_1^n;Y_1^n)$ by the chain rule, and the reset
+payoff is nonnegative. Fano's inequality and division by $n+1$
+prove the other direction of (2). 
+
+The prefix length reveals the phase. At an ordinary step, the new output prefix determines both the previous prefix and the new output. Thus the observer update is deterministic throughout, as claimed.
+\newpage
+\section{Intertwining and a reverse certificate}
+\sect{Equivalent matrix test}
+Write $T_y(s,s')=K(s'\mid s)W(y\mid x(s),x(s'))$. Let
+$A(v,s)=P(s\mid v)$ and $B_y(v,v')=P(y,v'\mid v)$.
+After removing unused states, the test in (1) implies
+\[
+            \boxed{\qquad A T_y=B_y A\qquad(y=0,1).\qquad}    \tag{3}
+\]
+Indeed both sides give the joint distribution of $(Y,S')$
+given $V$. The right side produces $V'$ first. Here $A$ and
+$B=B_0+B_1$ are stochastic and $B_y\ge0$.
+
+Conversely take any such matrices and a stationary row $\beta$
+of $B$. The two laws
+\[
+ \beta(v)A(v,s)T_y(s,s'),\qquad
+ \beta(v)B_y(v,v')A(v',s')
+\]
+agree on $(v,y,s')$ by (3), so couple them on that marginal.
+This gives (1), with $(S,V)$ and $(S',V')$ both distributed as
+$\beta(v)A(v,s)$. Thus an explicit joint law is optional. The
+word law from either presentation is identical by repeatedly
+moving $A$ through the product in (3).
+
+\sect{Upper bounds from two finite kernels}
+\textbf{Theorem 2.}
+Allow arbitrary finite state sets and any labeling using both bits. The infimum below ranges over these choices as well as the kernels.
+Choose two stochastic kernels
+\[
+  R(s\mid x,s')\quad\text{supported on }x(s)=x,\qquad
+  L(v'\mid v,y).
+\]
+For this pair maximize $J$ over probability tables $\lambda(x,s',v)$
+such that the following law has $(S,V)$ and $(S',V')$ identically
+distributed,
+\[
+ \lambda(x,s',v)R(s\mid x,s')W(y\mid x,x(s'))L(v'\mid v,y).     \tag{4}
+\]
+Call the maximum $U(R,L)$. The constraints are linear and the
+objective is concave. In particular $H(Y\mid V)$ is a sum of
+perspectives of binary entropy. We claim
+\[
+                 \boxed{\quad C=\inf_{R,L}U(R,L).\quad}        \tag{5}
+\]
+Deterministic kernels suffice for this infimum as well.
+
+
+\textbf{Proof of the upper bound.}
+Take any length-$n$ input law without feedback, from the known
+initial bit. Draw $S_n$ with its required label and generate the
+states backwards by $R$, given all inputs and independently of
+the switches. Generate $V$ forwards from a fixed initial state by
+$L$ using the outputs and independent private coins.
+
+At every time the law factors as (4). Indeed the backwards coin
+drawing $S_{i-1}$ sees $X_{i-1},S_i$ and is independent of the
+forward observations. The new switch is independent even of
+the future inputs. Also
+\[
+ H(Y_1^n)\le\sum_i H(Y_i\mid V_{i-1})
+               \le n H_{\rm av}(Y\mid V).
+\]
+The first inequality uses the fact that $V_{i-1}$ uses only past
+outputs and independent coins. The second uses the average
+one-use law. Subtract costs. The average law still factors as (4)
+and its two state marginals differ in total variation by at most
+$1/n$. A subsequential limit is feasible. Fano proves $C\le U(R,L)$.
+
+\newpage
+\section{Completeness and an error bound}
+\sect{Window construction}
+Take $k\ge0$. Use $S$ a word of $k+2$ input bits labelled by
+its first bit. The reverse machine prepends $x$ and drops the
+last bit of $S'$. Use $V$ a word of $k$ outputs. The forward
+machine appends $y$ and drops the first bit, with the obvious
+empty-state convention.
+
+In any feasible law of (4), the $S$ marginal is a balanced
+input word law, with equal prefix and suffix marginals of length
+$k+1$. Thus it extends to a stationary input by the order-$(k+1)$
+Markov rule. Moreover the joint law of $(X,X',V)$ is exactly
+the joint law of the last two bits of that word and the $k$
+observations on its first $k$ edges.
+
+To see this without assuming absence of feedback in the
+optimizing table, for $0\le j\le k$ retain the first $k+2-j$
+bits of $S$ and the last $j$ entries of $V$. At $j=0$ this is
+the full input law. To pass from $j$ to $j+1$, emit through
+$W$ on the first edge, delete the first input and append the
+emission. The factorization (4) and stationarity give exactly
+the prescribed next marginal. Taking $j=k$ proves the assertion.
+The converse inclusion follows by applying the two shifts to a
+stationary channel. Hence for these kernels
+\[
+     U(R,L)=U_k:=\max_{\nu\ {\rm stationary}}
+       \{H_\nu(Y_{k+1}\mid Y_1^k)-\Pr_\nu(X_0\ne X_1)\}.
+\]
+
+
+\sect{Approximation guarantee}
+The last predictive entropy is at most the average entropy
+$H(Y_1^{k+1})/(k+1)$ by stationarity. The preliminary-use bound
+of Section 1 gives, for every stationary input,
+\[
+    H(Y_1^{k+1})-(k+1)\Pr(X_0\ne X_1)\le(k+2)C.
+\]
+Thus $C\le U_k\le C+C/(k+1)$, proving (5). The length $k$
+is used here to prove completeness and give a size guarantee.
+The optimization (4) allows entirely different machines.
+
+In particular, the same finite calculation certifies both endpoints of
+\[
+ \boxed{\frac{k+1}{k+2}\,U_k\le C\le U_k.}
+\]
+At $k=0$ the upper bound is one, since a fair constant input attains the relaxed objective. The constant process itself has zero information rate. Increasing $k$ tightens the bound monotonically by conditioning. The table size for these windows grows exponentially in $k$.
+
+\newpage
+\section{A compact balance with continuous coordinates}
+For this section write $A$ for the stored bit and $X$ for the new bit. The balance below is an equality of probability measures and can encode infinitely many scalar constraints.
+
+\textbf{Theorem 3.}
+Choose an arbitrary joint law of two bits $A,X$ and two numbers
+$U,V\in[0,1]$. The numbers need not be uniform or independent.
+A fresh fair switch, independent of all four, returns $Y=A$ or
+$Y=X$. The stored input is $A$, the new one is $X$. Define
+\[
+                   F_b(t)=\frac{2b+t}{3}\qquad (b=0,1).
+\]
+Impose the following single equality of distributions,
+\[
+ \boxed{\quad \big(F_A(F_X(U)), V\big)
+              \ \stackrel d=\ \big(F_X(U),F_Y(V)\big).\quad}      \tag{6}
+\]
+Then the no-feedback capacity, in bits per original use, is
+\[
+ \boxed{\quad C=\max_{(6)} I(A,X;Y\mid V)
+       =\max_{(6)}\big\{H(Y\mid V)-\Pr(A\ne X)\big\}.\quad}       \tag{7}
+\]
+The feasible set is compact and convex. Both sides of (6) are
+linear in the chosen law. The objective is concave. One may
+impose reflection symmetry on the law by simultaneously
+complementing both bits and replacing $U,V$ by $1-U,1-V$.
+
+
+\sect{From a balanced law to a channel input}
+Denote the old and new pairs in (6) by $(R,V)$ and $(R',V')$.
+Iterate the conditional transition given $(R,V)$, from its
+stationary law. This Markov construction is legitimate by (6).
+Since the two image intervals are disjoint, $R$ determines
+$A$ and $R'$. In turn $R'$ determines $X$ and $U$. Thus
+$X_i=A_{i+1}$ and the \emph{entire input word} is determined
+by $R_0$ before transmission. At every step the fresh switch
+is independent of the state. No output enters the input rule.
+
+In the reverse direction $V'$ determines both $Y$ and $V$.
+Consequently $V_{i-1}$ recovers all the preceding observed bits,
+and
+\[
+ H(Y_1^n)=\sum_i H(Y_i\mid Y_1^{i-1})
+       \ge\sum_i H(Y_i\mid V_{i-1})=nH(Y\mid V).
+\]
+Given the input including the initial bit, only changes cost
+noise entropy. From the operationally known initial zero,
+send $A_1$ in one preliminary use and discard its output.
+The next $n$ uses therefore give mutual information at least
+$n I(A,X;Y\mid V)$. Independent repetition defines a memoryless
+vector channel because the preliminary use overwrites the
+previous state. Ordinary coding and then $n\to\infty$ establish
+achievability as a supremum of reliable rates.
+
+
+\newpage
+\sect{From a stationary input to a balanced law}
+Use a two-sided stationary no-feedback input with independent
+switches. Encode a list of bits as
+$[b_1,b_2,\ldots]=\sum_{j\ge1}2b_j3^{-j}$. Take
+\[
+ A=X_0,\quad X=X_1,\quad U=[X_2,X_3,\ldots],\quad
+ V=[Y_0,Y_{-1},\ldots].
+\]
+Prepending a bit is exactly $F_b$. Stationarity gives (6),
+and the current switch is independent of these four variables.
+Since $V$ and the output past determine each other, the objective
+equals output entropy rate minus mean change cost.
+
+Given a reliable $n$-use code, concatenate independent uniform
+codewords with one zero between them, and randomize the phase.
+Given the phase, the internal outputs in each period are independent
+of earlier blocks. Their entropy less their change cost is
+the code's mutual information. The reset entropy increment
+covers its change cost by further conditioning on the input.
+Thus the stationary score is at least the code's mutual information
+divided by $n+1$. Fano's inequality proves the converse in (7)
+for vanishing average block error.
+
+The domain is compact and the maps in (6) are continuous, so
+the feasible probability laws are weakly compact. For continuous
+positive binary tests $q_v$, one has
+\[
+ H(Y\mid V)=\inf_q \E[-\log_2 q_V(Y)] .
+\]
+Indeed, smooth the true conditional probability by mixing in
+a small fair component. Its extra expected loss tends to zero.
+On this clipped range approximate in $L^1(P_V)$ by continuous
+functions and clip again. The log losses are Lipschitz there.
+Thus the entropy is upper semicontinuous and concave, proving
+attainment. Reflection preserves (6) and score, so symmetrization
+can only improve the objective.
+
+
+\paragraph{Disclosure.} AI assistants were used in developing the mathematical arguments, checking intermediate steps and preparing this manuscript. This research note records the derivations without asserting historical priority.
+\begin{thebibliography}{9}\small
+\bibitem{bb} T. Berger and F. Bonomi, \emph{Capacity and zero-error capacity of Ising channels}, IEEE Trans. Inf. Theory, 36(1), 173--180, 1990.
+\bibitem{breiman} L. Breiman, \emph{On achieving channel capacity in finite-memory channels}, Illinois J. Math., 4, 1960. \href{https://doi.org/10.1215/ijm/1255455867}{doi:10.1215/ijm/1255455867}.
+\bibitem{hul} B. Huleihel, O. Sabag, H. H. Permuter, N. Kashyap and S. Shamai, \emph{Computable upper bounds on the capacity of finite-state channels}, IEEE Trans. Inf. Theory, 2021. \href{https://arxiv.org/abs/1911.02113}{arXiv:1911.02113}.
+\bibitem{ss} F. Salek and G. Smith, \emph{A single-letter characterization of the broadcast channel capacity region}, 2026. \href{https://arxiv.org/abs/2612.20853}{arXiv:2612.20853}.
+\end{thebibliography}
+\end{document}
