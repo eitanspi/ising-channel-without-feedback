@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this record for the original six-page Ising preprint."
+title: "Single-Letter Variational Formulas for the Binary Ising Channel without Feedback"
+authors:
+  - family-names: Spivak
+    given-names: Eitan
+repository-code: "https://github.com/eitanspi/ising-channel-without-feedback"
+preferred-citation:
+  type: unpublished
+  title: "Single-Letter Variational Formulas for the Binary Ising Channel without Feedback"
+  authors:
+    - family-names: Spivak
+      given-names: Eitan
+  year: 2026
+  month: 12
+  notes: "Research preprint"
+  url: "https://github.com/eitanspi/ising-channel-without-feedback/blob/main/Ising-Spivak.pdf"
